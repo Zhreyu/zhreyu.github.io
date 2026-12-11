@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/404.html"
+        ],
+        "createdAt": "2026-12-10T18:44:54.330Z",
+        "reason": "user confirmed: picked 'Paper light + mono, warm off-white default' as the site direction on 2026-12-10"
+      }
+    ]
+  }
+}

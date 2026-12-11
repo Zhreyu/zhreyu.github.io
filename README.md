@@ -1,57 +1,16 @@
-# Shreyas S - Portfolio
+# zhreyu.github.io
 
-Personal portfolio built with Jekyll (al-folio theme) + React landing page.
+Personal site. Vite + React, plain CSS, Markdown posts.
 
-## Structure
-
-- `/` - React landing page
-- `/about/` - About page (Jekyll)
-- `/blog/` - Blog posts (Jekyll)
-- `/projects/` - Projects (Jekyll)
-- `/publications/` - Publications (Jekyll)
-- `/cv/` - CV (Jekyll)
-
-## Build & Deploy
-
-### Prerequisites
-
-- Ruby & Bundler (for Jekyll)
-- Node.js (for React homepage)
-
-### Install dependencies
-
-```bash
-# Jekyll dependencies
-bundle install
-
-# Homepage dependencies
-cd homepage && npm install && cd ..
+```sh
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # dist/, plus one index.html per route (scripts/shells.ts)
+npm run stats    # refresh src/data/github-stats.json (needs the gh CLI)
 ```
 
-### Development
+- Work and case studies: `src/data/work.ts`
+- Posts: `content/writing/*.md` (frontmatter: `title`, `date`, `description`)
+- QUID microsite: `public/quid/`, copied to the build as is
 
-```bash
-# Run Jekyll locally
-bundle exec jekyll serve
-
-# Run homepage locally (separate terminal)
-cd homepage && npm run dev
-```
-
-### Deploy to GitHub Pages
-
-```bash
-npm run deploy
-```
-
-This command:
-1. Builds Jekyll site to `_site/`
-2. Builds React homepage to `homepage/dist/`
-3. Copies React build into `_site/`
-4. Deploys `_site/` to gh-pages branch
-
-### Manual build (without deploy)
-
-```bash
-npm run build
-```
+GitHub Pages serves the `gh-pages` branch, which holds the contents of `dist/`.

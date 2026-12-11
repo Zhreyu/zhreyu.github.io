@@ -1,14 +1,30 @@
 {
+  "name": "zhreyu.github.io",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build:jekyll": "bundle exec jekyll build",
-    "build:homepage": "cd homepage && npm install && npm run build",
-    "build": "npm run build:jekyll && npm run build:homepage && cp -r homepage/dist/* _site/",
-    "deploy": "npm run build && gh-pages -d _site --dotfiles",
-    "deploy:only": "gh-pages -d _site --dotfiles"
+    "dev": "vite --port=3000",
+    "build": "vite build && tsx scripts/shells.ts",
+    "preview": "vite preview --port=3000",
+    "stats": "bash scripts/fetch-github-stats.sh",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/stix-two-text": "^5.3.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.13.1"
   },
   "devDependencies": {
-    "@shopify/prettier-plugin-liquid": "1.4.0",
-    "gh-pages": "^6.3.0",
-    "prettier": "3.1.1"
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "katex": "^0.16.22",
+    "marked": "^16.0.0",
+    "marked-katex-extension": "^5.1.4",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
   }
 }
