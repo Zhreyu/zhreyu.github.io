@@ -1,165 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url>
-<loc>https://zhreyu.github.io/news/comicstrips_success/</loc>
-<lastmod>2025-02-17T19:30:00+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/news/adhoc/</loc>
-<lastmod>2025-03-20T19:30:00+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/news/as/</loc>
-<lastmod>2025-04-07T19:30:00+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/2024/graph-data-models-and-biology/</loc>
-<lastmod>2024-11-04T23:08:45+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/2025/column-family-databases-in-data-warehousing/</loc>
-<lastmod>2025-02-23T23:08:45+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/2025/Beauty-Behind-Attention/</loc>
-<lastmod>2025-03-08T10:10:10+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/2025/Why-&apos;Temperature&apos;-in-AI-Isn&apos;t-Just-a-Metaphor/</loc>
-<lastmod>2025-10-18T06:26:32+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/1_comicstrips/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/2_adhoc/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/3_schedulnet/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/4_reverse_turing/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/5_Stable_Cipstagram/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/6_8086ML/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/7_DL_repository/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/8_AnimeStudio/</loc>
-<lastmod>2026-05-26T22:43:55+05:30</lastmod>
-</url>
-<url>
-<loc>https://zhreyu.github.io/about/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/cv/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/news/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/projects/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/publications/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/graph-databases/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/biology/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/bioinformatics/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/ai/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/machine-learning/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/drug-discovery/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/databases/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/data-warehousing/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/nosql/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/column-family/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/cassandra/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/analytics/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/attention/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/transformers/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/neural-networks/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/llm/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/softmax/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/boltzmann/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/thermodynamics/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/probability/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/tag/physics/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/category/data-science/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/category/biology/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/category/database-systems/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/category/deep-learning/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/category/intuition/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/2024/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/2025/</loc>
-</url>
-<url>
-<loc>https://zhreyu.github.io/blog/</loc>
-</url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://zhreyu.github.io/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/profound/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/profound/task/cel-scripting-engine/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/profound/task/request-caching-architecture/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/profound/task/routing-system/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/profound/task/blocks-crud-system/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/puch-ai/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/puch-ai/task/gpu-speech-pipeline/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/puch-ai/task/unified-media-gen/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/puch-ai/task/multi-mcp/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/puch-ai/task/t2v-audio/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/scoretravel/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/scoretravel/task/ocr-microservice/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/scoretravel/task/mlops-pipeline/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/task/neurogpt-foundation/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/task/ieeg-data-pipeline/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/task/conformer-adaptation/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/task/eeg-gan-augmentation/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/task/labram-adaptation/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/task/multiview-ssl/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/emory-gsoc/task/deeplift-interpretability/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/digitalfortress/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/digitalfortress/task/nl-database-interface/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/digitalfortress/task/media-pipeline/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/digitalfortress/task/super-resolution/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/air-center/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/air-center/task/mechanical-drawing-ocr/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/air-center/task/diffusion-pipelines/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/air-center/task/face-clustering/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/ai-native-services/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/beauty-behind-attention/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/column-family-databases-in-data-warehousing/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/eight-steps-beat-thirty-two/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/graph-data-models-and-biology/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/i-rebuilt-one-site-four-times/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/research-code-and-product-code/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/the-model-was-the-easy-part/</loc></url>
+  <url><loc>https://zhreyu.github.io/writing/why-temperature-in-ai-isnt-just-a-metaphor/</loc></url>
 </urlset>

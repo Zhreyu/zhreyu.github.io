@@ -1,25 +1,26 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
   <head>
-    <meta charset="utf-8">
-    <title>Redirecting...</title>
-    <script>
-      // Single Page App GitHub Pages redirect
-      // This script takes the current URL and converts the path and query
-      // string into a query parameter that can be parsed by the SPA
-      var pathSegmentsToKeep = 0;
-
-      var l = window.location;
-      l.replace(
-        l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
-        l.pathname.split('/').slice(0, 1 + pathSegmentsToKeep).join('/') + '/?/' +
-        l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
-        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
-        l.hash
-      );
-    </script>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Not found · Shreyas S.</title>
+    <style>
+      body {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 6rem 1.5rem;
+        font: 1.1875rem/1.55 'STIX Two Text', 'Times New Roman', Times, serif;
+        background: light-dark(#fbf9f4, #17150f);
+        color: light-dark(#1d1b17, #ece9e1);
+      }
+      a {
+        color: inherit;
+      }
+    </style>
   </head>
   <body>
-    Redirecting...
+    <h1>Nothing at this address.</h1>
+    <p>The page may have moved when the site was rebuilt. <a href="/">Go to the index</a>.</p>
   </body>
 </html>
