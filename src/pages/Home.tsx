@@ -159,6 +159,12 @@ export default function Home() {
                   <Link className="row" to={`/work/${c.id}`} viewTransition>
                     {cells}
                   </Link>
+                ) : c.detail ? (
+                  // Native <details>: tap, click or Enter opens the row in place. No state, no route.
+                  <details>
+                    <summary className="row">{cells}</summary>
+                    <p className="more swap">{c.detail}</p>
+                  </details>
                 ) : (
                   <div className="row">{cells}</div>
                 )}

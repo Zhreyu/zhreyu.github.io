@@ -12,6 +12,7 @@ export interface Company {
   location: string;
   period: string;
   summary: string;
+  detail?: string; // one more line, shown when a row without a page is opened
   teamContext: string;
   techStack: string[];
   tasks: Task[]; // empty = listed on the index only, no page of its own
@@ -34,6 +35,7 @@ export const companies: Company[] = [
     "location": "",
     "period": "2026 - Present",
     "summary": "Writing agents that do the work. AI-native services (AINs) for the US market.",
+    "detail": "Founding engineer, building AI agents that run the work. Five-person team with real revenue.",
     "teamContext": "",
     "techStack": [],
     "tasks": []

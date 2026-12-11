@@ -25,6 +25,7 @@ html {
   background: var(--paper);
   scrollbar-color: var(--rule) transparent;
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* the highlighter mark is the tap feedback */
 }
 
 body {
@@ -408,6 +409,28 @@ a.row .title {
   text-underline-offset: 0.2em;
 }
 
+/* A row that opens in place. It wears the dashed underline every other note on the page uses. */
+summary.row {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.row::-webkit-details-marker {
+  display: none;
+}
+
+summary.row .title {
+  text-decoration: underline dashed var(--muted) 1px;
+  text-underline-offset: 0.3em;
+}
+
+.more {
+  margin: 0;
+  padding: 0 0 0.8rem 6.25rem; /* date column + gap, so it sits under the title */
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
 .note {
   display: block;
   color: var(--muted);
@@ -630,6 +653,33 @@ math[display='block'] {
     gap: 0 0.75rem;
   }
 
+  .more {
+    padding-left: 5rem;
+  }
+
+  /* Less air above the name, so Work starts on the first screen. */
+  .page {
+    padding-top: 2.25rem;
+  }
+
+  .crumbs {
+    margin-bottom: 2rem;
+  }
+
+  .lede {
+    font-size: 1.1875rem;
+  }
+
+  /* Four columns have to fit in 342px. */
+  .prose table {
+    font-size: 0.9375rem;
+  }
+
+  .prose th,
+  .prose td {
+    padding-right: 0.6rem;
+  }
+
   .summary {
     grid-template-columns: 1fr;
   }
@@ -641,6 +691,18 @@ math[display='block'] {
   .summary dd {
     padding-top: 0.15rem;
     border-top: 0;
+  }
+}
+
+/* Touch: small links get a 44px hit area. Inline padding grows the target without moving the text,
+   and content-box keeps the tap highlight the size of the words. */
+@media (pointer: coarse) {
+  .crumbs a,
+  .contact a,
+  .colophon a,
+  .colophon > .linkish {
+    padding-block: 0.95rem;
+    background-clip: content-box;
   }
 }
 
