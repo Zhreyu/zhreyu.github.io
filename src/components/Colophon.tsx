@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 
-const REPO = 'https://github.com/Zhreyu/zhreyu.github.io';
-
 // Footer plus the llms.txt sheet. Cmd/Ctrl + . toggles the sheet from anywhere.
 // Native <dialog> gives focus trapping, Esc and the backdrop. It opens with no animation on
 // purpose: it is keyboard-triggered, and keyboard actions should feel instant.
@@ -44,11 +42,6 @@ export default function Colophon() {
 
   return (
     <footer className="colophon">
-      Set in STIX Two Text. Built <time className="data">{__BUILD__.date}</time> from{' '}
-      <a className="data" href={`${REPO}/commit/${__BUILD__.hash}`}>
-        {__BUILD__.hash}
-      </a>
-      .{' '}
       <button type="button" className="linkish" onClick={toggle} title="Cmd/Ctrl + .">
         llms.txt
       </button>
