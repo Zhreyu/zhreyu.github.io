@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="440" height="275" role="img" aria-label="Two clouds of activations, harmless and harmful prompts, with an arrow from one mean to the other">
+<title>Two clouds of activations, harmless and harmful prompts, with an arrow from one mean to the other</title>
+<style>
+  :root{--paper:#fbf6ec;--ink:#152c22;--muted:#4c6057;--rule:#dadace}
+  @media (prefers-color-scheme:dark){:root{--paper:#0d1914;--ink:#ebe8dd;--muted:#a5b2a7;--rule:#2c3933}}
+  text{font:13px ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:var(--ink)}
+  .m{fill:var(--muted)} .s{font-size:11.5px}
+  .ink{stroke:var(--ink)} .mut{stroke:var(--muted)} .rule{stroke:var(--rule)}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="context-stroke"/></marker></defs>
+<circle cx="111.3" cy="168.2" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="112.1" cy="151.7" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="93.8" cy="153.7" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="146.9" cy="166.5" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="145.0" cy="163.0" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="128.3" cy="161.7" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="74.7" cy="175.1" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="131.2" cy="168.0" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="74.0" cy="123.1" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="94.9" cy="148.6" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="125.9" cy="157.1" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="131.5" cy="145.2" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="126.0" cy="165.9" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="100.8" cy="192.4" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="132.5" cy="181.9" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="101.9" cy="143.2" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="109.1" cy="155.9" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="134.4" cy="163.0" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="106.4" cy="138.9" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="104.5" cy="182.4" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="97.0" cy="162.9" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="129.1" cy="128.2" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="119.3" cy="184.1" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="65.6" cy="151.6" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="115.2" cy="141.7" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="130.9" cy="156.8" r="3.5" fill="none" class="mut" stroke-width="1.3"/>
+<circle cx="243.9" cy="114.9" r="3.5" fill="var(--muted)"/>
+<circle cx="299.4" cy="117.0" r="3.5" fill="var(--muted)"/>
+<circle cx="319.5" cy="106.5" r="3.5" fill="var(--muted)"/>
+<circle cx="285.1" cy="76.6" r="3.5" fill="var(--muted)"/>
+<circle cx="298.0" cy="89.0" r="3.5" fill="var(--muted)"/>
+<circle cx="270.2" cy="77.2" r="3.5" fill="var(--muted)"/>
+<circle cx="256.8" cy="90.4" r="3.5" fill="var(--muted)"/>
+<circle cx="315.5" cy="63.4" r="3.5" fill="var(--muted)"/>
+<circle cx="244.1" cy="104.3" r="3.5" fill="var(--muted)"/>
+<circle cx="319.5" cy="110.4" r="3.5" fill="var(--muted)"/>
+<circle cx="232.6" cy="54.7" r="3.5" fill="var(--muted)"/>
+<circle cx="291.3" cy="86.7" r="3.5" fill="var(--muted)"/>
+<circle cx="252.9" cy="117.6" r="3.5" fill="var(--muted)"/>
+<circle cx="310.6" cy="102.8" r="3.5" fill="var(--muted)"/>
+<circle cx="288.4" cy="107.8" r="3.5" fill="var(--muted)"/>
+<circle cx="323.4" cy="111.1" r="3.5" fill="var(--muted)"/>
+<circle cx="295.5" cy="109.9" r="3.5" fill="var(--muted)"/>
+<circle cx="241.2" cy="123.1" r="3.5" fill="var(--muted)"/>
+<circle cx="306.8" cy="109.5" r="3.5" fill="var(--muted)"/>
+<circle cx="230.7" cy="88.6" r="3.5" fill="var(--muted)"/>
+<circle cx="303.9" cy="67.4" r="3.5" fill="var(--muted)"/>
+<circle cx="277.2" cy="118.4" r="3.5" fill="var(--muted)"/>
+<circle cx="247.9" cy="129.0" r="3.5" fill="var(--muted)"/>
+<circle cx="296.4" cy="97.3" r="3.5" fill="var(--muted)"/>
+<circle cx="290.4" cy="111.7" r="3.5" fill="var(--muted)"/>
+<circle cx="285.1" cy="120.6" r="3.5" fill="var(--muted)"/>
+<line x1="113.2" y1="158.9" x2="281.8" y2="100.2" class="ink" stroke-width="2.5" marker-end="url(#a)"/>
+<circle cx="113.2" cy="158.9" r="4.5" fill="var(--ink)"/>
+<text x="118" y="216" text-anchor="middle">harmless prompts</text>
+<text x="282" y="30" text-anchor="middle">harmful prompts</text>
+<text x="209" y="154">r: refusal direction</text>
+<text x="392" y="240" text-anchor="end" class="m s">schematic, 2 of many dimensions</text>
+</svg>
