@@ -2,6 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://zhreyu.github.io/</loc></url>
   <url><loc>https://zhreyu.github.io/work/cambrian/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/medsee/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/medsee/task/smart-dictation/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/medsee/task/dictation-testbed/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/medsee/task/sentence-anchored-dictation/</loc></url>
+  <url><loc>https://zhreyu.github.io/work/medsee/task/viewer-annotation-tools/</loc></url>
   <url><loc>https://zhreyu.github.io/work/profound/</loc></url>
   <url><loc>https://zhreyu.github.io/work/profound/task/cel-scripting-engine/</loc></url>
   <url><loc>https://zhreyu.github.io/work/profound/task/request-caching-architecture/</loc></url>
