@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import stats from '../data/github-stats.json';
 import { posts } from '../data/posts';
-import { companies, years } from '../data/work';
+import { companies, hasPage, years } from '../data/work';
 
 const n = (value: number) => value.toLocaleString('en-US');
 
@@ -137,7 +137,20 @@ export default function Home() {
       </p>
 
       <section aria-labelledby="work">
-        <h2 id="work">Work</h2>
+        <div className="head">
+          <h2 id="work">Work</h2>
+          {/* A pencil note in the margin. Kept out of the h2 so the heading still reads "Work". */}
+          <p className="pencil">
+            <span className="fine">click</span>
+            <span className="coarse">tap</span> any row for
+            <br />
+            the case studies
+            <svg viewBox="0 0 60 76" aria-hidden="true">
+              <path d="M49 2C57 30 45 61 6 62" />
+              <path d="M16 53 6 62l12 8" />
+            </svg>
+          </p>
+        </div>
         <ol className="rows">
           {companies.map((c) => {
             const cells = (
@@ -155,16 +168,10 @@ export default function Home() {
             );
             return (
               <li key={c.id}>
-                {c.tasks.length ? (
+                {hasPage(c) ? (
                   <Link className="row" to={`/work/${c.id}`} viewTransition>
                     {cells}
                   </Link>
-                ) : c.detail ? (
-                  // Native <details>: tap, click or Enter opens the row in place. No state, no route.
-                  <details>
-                    <summary className="row">{cells}</summary>
-                    <p className="more swap">{c.detail}</p>
-                  </details>
                 ) : (
                   <div className="row">{cells}</div>
                 )}

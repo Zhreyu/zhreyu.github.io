@@ -409,26 +409,56 @@ a.row .title {
   text-underline-offset: 0.2em;
 }
 
-/* A row that opens in place. It wears the dashed underline every other note on the page uses. */
-summary.row {
-  cursor: pointer;
-  list-style: none;
+/* A pencil note in the margin: handwriting a few degrees off level, with a hand-drawn arrow.
+   It is drawn over the layout and takes no room, so nothing moves when the font arrives. */
+@font-face {
+  font-family: 'Nanum Pen Script'; /* SIL OFL 1.1, subset to ASCII */
+  src: url('/fonts/nanum-pen-script.woff2') format('woff2');
+  font-display: swap;
 }
 
-summary.row::-webkit-details-marker {
+.head {
+  position: relative;
+}
+
+.pencil {
+  position: absolute;
+  bottom: 0.55rem;
+  left: 6.1rem;
+  margin: 0;
+  color: var(--muted);
+  font: 1.5rem/0.92 'Nanum Pen Script', 'Bradley Hand', 'Segoe Print', cursive;
+  white-space: nowrap;
+  rotate: -4deg;
+  transform-origin: 0 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.pencil svg {
+  position: absolute;
+  top: 86%; /* starts at the end of the last word, lands beside the first row's title */
+  left: 5.9rem;
+  width: 3.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pencil .coarse {
   display: none;
 }
 
-summary.row .title {
-  text-decoration: underline dashed var(--muted) 1px;
-  text-underline-offset: 0.3em;
-}
+@media (pointer: coarse) {
+  .pencil .fine {
+    display: none;
+  }
 
-.more {
-  margin: 0;
-  padding: 0 0 0.8rem 6.25rem; /* date column + gap, so it sits under the title */
-  font-size: 1rem;
-  line-height: 1.45;
+  .pencil .coarse {
+    display: inline;
+  }
 }
 
 .note {
@@ -653,8 +683,8 @@ math[display='block'] {
     gap: 0 0.75rem;
   }
 
-  .more {
-    padding-left: 5rem;
+  .pencil {
+    left: 4.6rem; /* the title column starts further left here */
   }
 
   /* Less air above the name, so Work starts on the first screen. */

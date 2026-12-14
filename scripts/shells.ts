@@ -4,7 +4,7 @@
 // ponytail: shells only, the body is still rendered in the browser. Prerender if search ranking starts to matter.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { companies, years } from '../src/data/work';
+import { companies, hasPage, years } from '../src/data/work';
 import { frontmatter } from './md';
 
 assert.equal(years('Dec 2025 - Aug 2026'), '2025–26');
@@ -36,7 +36,7 @@ const redirect = (from: string, to: string) =>
 
 const routes = ['/'];
 
-for (const c of companies.filter((c) => c.tasks.length)) {
+for (const c of companies.filter(hasPage)) {
   routes.push(page(`/work/${c.id}/`, c.name, c.summary));
   for (const t of c.tasks) routes.push(page(`/work/${c.id}/task/${t.id}/`, t.title, t.deck.problem));
 }

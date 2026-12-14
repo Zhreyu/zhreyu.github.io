@@ -12,10 +12,10 @@ export interface Company {
   location: string;
   period: string;
   summary: string;
-  detail?: string; // one more line, shown when a row without a page is opened
-  teamContext: string;
+  teamContext: string; // blank line between paragraphs
+  essay?: string; // slug of a post that says more
   techStack: string[];
-  tasks: Task[]; // empty = listed on the index only, no page of its own
+  tasks: Task[]; // may be empty: a page then shows context only
 }
 
 // "Dec 2025 - Aug 2026" -> "2025–26", "2026 - Present" -> "2026–"
@@ -25,18 +25,21 @@ export function years(period: string): string {
   return a === b ? a : `${a}–${b.slice(2)}`;
 }
 
-export const getCompany = (id?: string) => companies.find((c) => c.id === id && c.tasks.length > 0);
+// A company gets a page when there is something to put on it.
+export const hasPage = (c: Company) => c.tasks.length > 0 || c.teamContext !== '';
+
+export const getCompany = (id?: string) => companies.find((c) => c.id === id && hasPage(c));
 
 export const companies: Company[] = [
   {
     "id": "cambrian",
     "name": "Cambrian",
-    "role": "",
+    "role": "Founding Engineer",
     "location": "",
     "period": "2026 - Present",
-    "summary": "Writing agents that do the work. AI-native services (AINs) for the US market.",
-    "detail": "Founding engineer, building AI agents that run the work. Five-person team with real revenue.",
-    "teamContext": "",
+    "summary": "I write agents that do the work. Cambrian builds AI-native services (AINs) for the US market.",
+    "teamContext": "An AI-native service sells a finished job instead of a tool or someone's hours. Agents do the work by default, and people handle the exceptions.\n\nI'm a founding engineer on a five-person team. We work with a major healthcare client in the US, and I build the AI agents we run for them.\n\nMost of that is plain systems engineering. A demo agent has to work once. An agent doing real work has to survive a crash halfway through a job, retry without doing anything twice, wait on people for days, and hand a decision to a person with the evidence attached.",
+    "essay": "ai-native-services",
     "techStack": [],
     "tasks": []
   },

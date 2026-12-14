@@ -76,10 +76,10 @@ LoRA fine-tuning on flux-dev. Reddit crawler for dataset. **Real users, real ado
 
 ## Professional Experience (Ranked by Impact)
 
-### Cambrian (current)
+### Cambrian (current) — Founding Engineer
 **2026-Present**
 
-Writing agents that do the work. AI-native services (AINs) for the US market.
+I write agents that do the work. Cambrian builds AI-native services (AINs) for the US market. Five-person team, working with a major healthcare client in the US and building the AI agents we run for them.
 
 ### Puch AI — AI Engineering Intern
 **Bengaluru | Jul-Sep 2025 | Millions of users**
