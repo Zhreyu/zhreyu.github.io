@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 558" width="400" height="558" role="img" aria-label="Three approaches to placing an edit: plain text, block ids, sentence numbers">
+<title>Three approaches to placing an edit: plain text, block ids, sentence numbers</title>
+<style>
+  :root{--paper:#fbf6ec;--ink:#152c22;--muted:#4c6057;--rule:#dadace}
+  @media (prefers-color-scheme:dark){:root{--paper:#0d1914;--ink:#ebe8dd;--muted:#a5b2a7;--rule:#2c3933}}
+  text{font:13px ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:var(--ink);text-anchor:middle}
+  .m{fill:var(--muted);font-size:11.5px} .h{text-anchor:start;font-weight:700}
+  rect{fill:none;stroke:var(--ink);stroke-width:1.3} .llm{stroke-width:2.4}
+  path{fill:none;stroke:var(--muted);stroke-width:1.3}
+</style>
+<text class="h" x="28.0" y="22">1. Plain text</text>
+<rect x="28.0" y="34" width="344" height="32" rx="3" class="llm"/>
+<text x="200.0" y="55">Model writes the new text</text>
+<path d="M200.0 69V83m-4 -5 4 5 4 -5"/>
+<rect x="28.0" y="86" width="344" height="46" rx="3"/>
+<text x="200.0" y="105">App appends it to the section</text>
+<text class="m" x="200.0" y="122">the old 'normal' line stays behind</text>
+<text class="h" x="28.0" y="160">2. Blocks</text>
+<rect x="28.0" y="172" width="344" height="46" rx="3" class="llm"/>
+<text x="200.0" y="191">Model names a block id + section path</text>
+<text class="m" x="200.0" y="208">free-form JSON, parsed by hand</text>
+<path d="M200.0 221V235m-4 -5 4 5 4 -5"/>
+<rect x="28.0" y="238" width="344" height="46" rx="3"/>
+<text x="200.0" y="257">4 layers correct wrong placements</text>
+<text class="m" x="200.0" y="274">one of them a second AI model</text>
+<path d="M200.0 287V301m-4 -5 4 5 4 -5"/>
+<rect x="28.0" y="304" width="344" height="32" rx="3"/>
+<text x="200.0" y="325">Edit applied</text>
+<text class="h" x="28.0" y="364">3. Sentences</text>
+<rect x="28.0" y="376" width="344" height="32" rx="3"/>
+<text x="200.0" y="397">Report shown as numbered sentences</text>
+<path d="M200.0 411V425m-4 -5 4 5 4 -5"/>
+<rect x="28.0" y="428" width="344" height="46" rx="3" class="llm"/>
+<text x="200.0" y="447">Model picks a sentence number</text>
+<text class="m" x="200.0" y="464">output must match a schema</text>
+<path d="M200.0 477V491m-4 -5 4 5 4 -5"/>
+<rect x="28.0" y="494" width="344" height="32" rx="3"/>
+<text x="200.0" y="515">Number looked up, edit applied</text>
+<text class="m" x="372.0" y="548" style="text-anchor:end">thick border = AI model call</text>
+</svg>

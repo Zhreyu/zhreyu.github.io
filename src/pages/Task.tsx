@@ -43,6 +43,9 @@ export default function Task() {
         <section key={key}>
           <h2>{label}</h2>
           <p>{task.stack[key]}</p>
+          {key === 'architecture' && task.figure && (
+            <img className="figure" src={task.figure.src} alt={task.figure.alt} loading="lazy" />
+          )}
         </section>
       ))}
 

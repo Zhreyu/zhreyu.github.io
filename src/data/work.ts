@@ -2,6 +2,7 @@ export interface Task {
   id: string;
   title: string;
   deck: { problem: string; solution: string; impact: string; tags: string[] };
+  figure?: { src: string; alt: string }; // flowchart, shown under Architecture
   stack: { context: string; architecture: string; implementation: string; challenges: string; learnings: string };
 }
 
@@ -44,13 +45,128 @@ export const companies: Company[] = [
     "tasks": []
   },
   {
+    "id": "medsee",
+    "name": "Medsee AI",
+    "role": "Software Engineer",
+    "location": "",
+    "period": "Apr 2026 - Jul 2026",
+    "summary": "Medsee AI makes software that helps radiologists, the doctors who read scans, write reports faster. I built its clinical AI features, worked directly with radiologists, and helped get the product into customers' hands.",
+    "teamContext": "About 50% software engineering, 25% forward-deployed engineering (FDE) and 25% go-to-market (GTM). I did this alongside a contract role, because the name of the game was to hustle. Medsee AI was acquired by Cent (cent.health).\n\nAs an engineer I built smart dictation, where a doctor talks and the report updates itself, plus drawing tools for the scan viewer. As an FDE I sat with radiologists and turned what the AI got wrong into fixes and report templates. On GTM I helped get the product to customers and built the internal tools that supported it.",
+    "techStack": [
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Next.js",
+      "React",
+      "Lexical",
+      "Cornerstone.js",
+      "Claude",
+      "Gemini",
+      "Deepgram",
+      "Python",
+      "Modal",
+      "AWS",
+      "GCP Cloud Run",
+      "Vitest"
+    ],
+    "tasks": [
+      {
+        "id": "smart-dictation",
+        "title": "A report that edits itself when the doctor talks",
+        "deck": {
+          "problem": "Radiologists are the doctors who read scans, and they write a report for every one. Most of them speak the report instead of typing it. Normal voice typing just adds words where the cursor is. But a report is a form with sections and tables. If the doctor says 'mild disc bulge at L4-L5', the line saying that part of the spine was normal has to go, the other lines have to stay, and the table needs the new number.",
+          "solution": "I built a feature that listens, works out what the doctor means, and makes the right edit in the right place. Every change shows up highlighted in yellow, and the doctor keeps it or removes it with one click.",
+          "impact": "In a test of 200 cases, good edits went from 63% to 80% and bad edits from 33% to 19%. A second-model check that took 5 seconds was cut to about 1.",
+          "tags": [
+            "Voice",
+            "AI Models",
+            "Medical Reports",
+            "Speed"
+          ]
+        },
+        "figure": {"src": "/work/medsee-dictation-pipeline.svg", "alt": "Flowchart: doctor speaks, speech to text, clean-up model, planner model, JSON list of edits, checks in code, editor shows edits in yellow."},
+        "stack": {
+          "context": "Medsee AI is software radiologists use to read scans and write reports. The scan sits on one side of the screen and the report on the other. We wanted to build smart dictation: the doctor talks, and the report changes itself in the right place, the way an assistant taking notes would. Doctors do this all day and typing is slow, so it mattered. The catch is that a report is a medical record. A wrong edit is worse than no edit, so the feature had to be careful before it was clever.",
+          "architecture": "Four stages. First, audio streams to a speech-to-text service while the doctor talks. Second, a small, fast model cleans the transcript: misheard words, filler, spoken commands like 'new line'. Third, a larger model, the planner, gets the cleaned sentence and the current report split into blocks. A block is one paragraph, list item or table, and each has an id and a path such as findings / liver. Fourth, the planner does not write prose. It returns a JSON list of edit operations, and the editor applies them as yellow pending blocks.",
+          "implementation": "The very first version was simpler: the model returned tidy text and the app appended it to the Findings section. That works on a blank report and fails on any other, because 'liver is normal' stays sitting next to the new 'liver is enlarged'. So I moved to operations on blocks: insert, replace-block, delete-block, rewrite-block, fill-table-cells, and later no-op for dictation that repeats what is already there. Getting reliable JSON out of a language model was its own job. The prompt spells out the exact shape with worked examples, the server pulls the JSON out of the reply, parses it and validates each operation, and anything that fails falls back to a plain insert so the doctor never loses what they said. I also added prompt caching, a shorter prompt for the common case, and a trace of every step so a bad edit could be replayed.",
+          "challenges": "The model kept doing more than it was asked. One sentence about a finding and it rewrote the whole summary at the bottom of the report. It deleted normal lines that had nothing to do with the dictation. It put findings under the wrong organ. It added the same thing twice. Prompt rules alone did not stop this, so I wrote checks in code. One drops summary rewrites unless the doctor used summary language. One compares the words in the dictation with the words in the target block, and if they barely overlap, turns the replace into an insert. A second, cheaper model double-checked where each edit was going.",
+          "learnings": "Each check fixed one problem and made the whole thing harder to understand. By the end, the instructions I gave the AI were 35,800 characters long. I cut them to 27,500 and nothing got worse, which told me a lot of it was doing nothing. That pushed me to measure properly, which is the next case study."
+        }
+      },
+      {
+        "id": "dictation-testbed",
+        "title": "The test that proved my own work wrong",
+        "deck": {
+          "problem": "At Medsee AI I built smart dictation: a radiologist talks, and an AI edits their report in the right place. It worked, but every time I fixed one mistake another appeared somewhere else. All I had to go on were screenshots from doctors. I had no way to know whether a change made the feature better overall or just moved the problem.",
+          "solution": "I built a testing setup. It takes 263 real reports with all personal details removed, plays hundreds of made-up dictations against them, and has a second AI grade each result as right, close or wrong. Two versions of the feature get exactly the same cases, so the comparison is fair.",
+          "impact": "Wrong results fell from 52% to 34%, and text deleted by mistake fell 45%. Then the test showed something I did not expect: a short set of instructions did better than my long one. 32% wrong against 38%, at less than a fifth of the cost.",
+          "tags": [
+            "Testing AI",
+            "Measurement",
+            "Experiments",
+            "Cost"
+          ]
+        },
+        "figure": {"src": "/work/medsee-testbed.svg", "alt": "Flowchart: 263 real reports, 11 test situations, two versions run on the same cases, a judge model grades each result, results per situation."},
+        "stack": {
+          "context": "Smart dictation lets a doctor speak a finding, like 'small cyst in the left kidney', and have the report update itself. An AI decides what to add, replace or delete. There are many ways for that to go wrong. The finding lands in the wrong section. A line that should stay gets deleted. A measurement shows up in the summary where it does not belong. One overall score hides all of that. I wanted to see which kinds of mistake each change fixed and which it caused, so I built a way to test it.",
+          "architecture": "The setup has three parts. A library of real reports, cleaned of names, signatures and anything that identifies a person. A set of 11 situations, each testing one behaviour: adding a problem to a list of normal findings, reading out several measurements, taking something back, or saying something that should change nothing. And a grader, a separate AI that compares what came out with what should have come out.",
+          "implementation": "I wrote it in Python. It runs many cases at once, can rerun only the ones that failed, and makes simple web pages so a person can check the grader's decisions by eye. Later I used the same setup to compare three AI models on writing report summaries, and to test whether the grader itself could be trusted.",
+          "challenges": "Small tests lied to me. A version that got 11% wrong on 100 cases got about 15% wrong on 300, so I stopped trusting small runs. One situation got worse after a fix that helped everywhere else, and it turned out most of its cases used a sentence no doctor would ever say. The grader had flaws too: it marked answers wrong for saying '7 millimeters' when it expected '7 mm'.",
+          "learnings": "The result I did not want was the useful one. On the same 100 cases, my carefully built version cost $2.50 to run and was wrong 38% of the time. A version with 80 lines of instructions and three rules cost $0.45 and was wrong 32% of the time. I had been adding rules for weeks with no way to see that most of them made no difference."
+        }
+      },
+      {
+        "id": "sentence-anchored-dictation",
+        "title": "Three ways to let an AI edit a document",
+        "deck": {
+          "problem": "At Medsee AI I built smart dictation: a radiologist talks, and an AI edits their report for them. To make an edit, the AI has to say where in the report it goes. In the second design it named that place with a block id and a section path, and it often picked the wrong one. Four layers of correction had grown around that one decision, and the feature was slow and hard to follow.",
+          "solution": "Show the report to the model as numbered sentences and have it answer with a number: 'replace sentence 4', 'insert after sentence 7'. The reply must match a strict schema, so it is always valid. The server maps each number back to the real block, so the app did not change.",
+          "impact": "On a test of 375 cases, correct results went from 236 to 255. Answers came back about 3 times faster. Three of the four correction layers were deleted, including the second AI model, and the prompt shrank to about 5,000 characters.",
+          "tags": ["Structured Output", "LLM Pipelines", "Schema Design", "Latency"]
+        },
+        "figure": {"src": "/work/medsee-three-approaches.svg", "alt": "Three flowcharts. Plain text: model writes text, app appends it. Blocks: model names a block id and path, four layers correct placements, edit applied. Sentences: report shown as numbered sentences, model picks a sentence number under a schema, number looked up, edit applied."},
+        "stack": {
+          "context": "A radiology report has sections, and each section has lines. When a doctor dictates 'the liver is enlarged', the AI has to find the line that says the liver is normal and replace it. Over three months I tried three ways of letting it do that. Plain text: the model writes a sentence and the app appends it. Blocks: the model returns the id and section path of the block to change. Sentences: the model points at a numbered sentence. Each one was a reaction to how the one before it failed.",
+          "architecture": "Approach 1 had no structure, so it could not replace anything. Approach 2 asked for free-form JSON containing a block id and a path like findings / liver. The model had to invent identifiers it could not see the logic of, and it misplaced edits often enough that I added a verifier model, a word-overlap router, a wrong-organ downgrade and a contradiction check. Approach 3 gives every paragraph and list item a number, sends the numbered report, and accepts only five operations: insert-after, replace, delete, fill-table-cells and no-op. The output is defined as a typed schema, a union of those five shapes, and the SDK rejects anything that does not fit. A translation step then turns {sentence: N} into the block id and path the editor already understood.",
+          "implementation": "I released it behind a flag with the old path untouched and ran both on the same 375 cases. The prompt went from tens of thousands of characters of rules to about 5,000, because pointing at a sentence needs no rules about anatomy or sections. A few plain-code passes still run after the model. If it inserts next to a 'normal' line that the new finding contradicts, the insert becomes a replace. Near-identical inserts at the same spot are merged. Deletes are capped. Once the numbers held up, I made this the only path.",
+          "challenges": "The new version passed 57 cases the old one failed, but it also failed 38 the old one passed. I read all 38. About fifteen came from a real disagreement: a radiologist had told us to keep the parts of a sentence that were still true, and the grader expected the whole sentence gone. About ten were wording, like 'dilated' against 'dilatation'. A few were the AI combining two edits into one.",
+          "learnings": "Most of the complexity I had built was there to make up for one interface decision. A model is far better at choosing from what it can see, such as sentence 4, than at producing an identifier from memory. And a schema the output must satisfy beats a paragraph of instructions asking for valid JSON. I also learned to read the failures before celebrating a score, because half of mine were the grader's fault."
+        }
+      },
+      {
+        "id": "viewer-annotation-tools",
+        "title": "Drawing on scans and linking it to the report",
+        "deck": {
+          "problem": "Medsee AI shows a radiologist a scan next to the report they are writing about it. The two did not know about each other. A doctor could write 'small lesion in the left lobe' but could not mark it on the image and tie the two together. Getting back to the right image later meant scrolling through hundreds of them.",
+          "solution": "I built drawing tools for the scan viewer: a point, a line, an arrow, a freehand outline and a soft circle. Each drawing is saved and linked to the sentence that describes it. Click the sentence and the viewer jumps to that image.",
+          "impact": "Doctors can mark what they see, come back to it later and edit it. When several views of the same body part are open, they scroll together. The report editor also suggests medical terms as the doctor types.",
+          "tags": [
+            "Medical Imaging",
+            "Drawing Tools",
+            "Interface",
+            "Editor"
+          ]
+        },
+        "stack": {
+          "context": "Medsee AI is software radiologists use to read scans and write reports. A scan is a stack of images, often hundreds of slices through the body, and the screen shows that stack next to the report. The useful version of that pairing goes both ways: the report knows where each finding is, and the image knows what was written about it. Before this work, only the boxes drawn by the AI had that link. Anything the doctor noticed themselves had no place on the image.",
+          "architecture": "Each thing a doctor finds is stored as one record. Attached to it are the marks that point at it: boxes from the AI, measurements, and the new hand-drawn shapes. The viewer draws those marks on top of the image. The image, the list of findings and the report all share the same idea of what is currently selected.",
+          "implementation": "The tools started as temporary sketches. Then I made them save, and then made them editable by dragging. I added keyboard delete, a right-click option to mark a finding straight from a word in the report, a toolbar that folds up on small screens, and a measuring cursor with a gap in the middle so it does not hide the edge being measured.",
+          "challenges": "Editing a freehand outline point by point was unusable, so in edit mode it shrinks to five handles. There was a bug where removing a link at the same moment as discarding a change could lose the doctor's work, and fixing it meant going carefully through the order things get saved in.",
+          "learnings": "Drawing a shape was the easy day. Keeping the image, the list and the report in agreement about what is selected, what is being edited and what has been saved took the rest of the time. The same went for the term suggestions and spellcheck: the work was in making sure they did not 'correct' real medical words."
+        }
+      }
+    ]
+  },
+  {
     "id": "profound",
     "name": "Profound",
     "role": "Software Engineer",
     "location": "Remote",
     "period": "Dec 2025 - Aug 2026",
-    "summary": "Founding engineer building a headless CMS from scratch. Designed and implemented core systems including the routing infrastructure, block system, CEL scripting engine, and request caching architecture. Owned 100% of routing, blocks, scripting, and performance layers.",
-    "teamContext": "Part of a 4-person founding engineering team building a headless CMS. Led architecture decisions for core systems, established performance patterns, and built foundational infrastructure from Day 1 of the project.",
+    "summary": "Built a headless CMS from scratch. Designed and implemented core systems including the routing infrastructure, block system, CEL scripting engine, and request caching architecture. Owned 100% of routing, blocks, scripting, and performance layers.",
+    "teamContext": "Part of a 4-person engineering team building a headless CMS. Led architecture decisions for core systems, established performance patterns, and built foundational infrastructure from Day 1 of the project.",
     "techStack": [
       "TypeScript",
       "React",

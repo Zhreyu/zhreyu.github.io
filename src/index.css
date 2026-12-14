@@ -409,6 +409,15 @@ a.row .title {
   text-underline-offset: 0.2em;
 }
 
+/* A flowchart inside a case study. */
+.figure {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  height: auto;
+  margin: 1.75rem 0 0.5rem;
+}
+
 /* A pencil note in the margin: handwriting a few degrees off level, with a hand-drawn arrow.
    It is drawn over the layout and takes no room, so nothing moves when the font arrives. */
 @font-face {
